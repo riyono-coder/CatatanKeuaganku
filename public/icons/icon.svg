@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+    </linearGradient>
+    <linearGradient id="coinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#0f172a" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background Rounded Rect -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+
+  <!-- Subtle Inner Glow Ring -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" />
+
+  <!-- Main Wallet Body -->
+  <g filter="url(#shadow)">
+    <!-- Wallet Back/Flap -->
+    <rect x="96" y="140" width="320" height="232" rx="36" fill="#1e293b" />
+    <rect x="96" y="140" width="320" height="232" rx="36" fill="url(#cardGrad)" />
+    
+    <!-- Top Pocket Card sticking out -->
+    <rect x="136" y="108" width="240" height="70" rx="16" fill="#38bdf8" fill-opacity="0.9" />
+    <rect x="156" y="128" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.8" />
+
+    <!-- Front Leather Body -->
+    <rect x="96" y="168" width="320" height="204" rx="36" fill="#0f172a" stroke="#334155" stroke-width="4" />
+
+    <!-- Wallet Clasp/Strap -->
+    <path d="M280 230 H392 C405.255 230 416 240.745 416 254 V286 C416 299.255 405.255 310 392 310 H280 C266.745 310 256 299.255 256 286 V254 C256 240.745 266.745 230 280 230 Z" fill="#1e293b" stroke="#475569" stroke-width="3" />
+    
+    <!-- Clasp Metal Button with Rp symbol -->
+    <circle cx="316" cy="270" r="22" fill="url(#coinGrad)" stroke="#d97706" stroke-width="2" />
+    <text x="316" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="900" fill="#78350f" text-anchor="middle">Rp</text>
+  </g>
+
+  <!-- Glowing Trend Growth Arrow -->
+  <g filter="url(#shadow)">
+    <circle cx="176" cy="270" r="32" fill="#10b981" fill-opacity="0.2" />
+    <path d="M156 284 L172 268 L184 280 L204 256" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M194 256 H204 V266" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
