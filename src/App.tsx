@@ -33,7 +33,9 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
-    return localStorage.getItem('catatan_keuangan_mode') === 'guest';
+    const saved = localStorage.getItem('catatan_keuangan_mode');
+    // Default to Guest Mode unless explicitly set to 'auth' (i.e. user deliberately logged out to see login screen)
+    return saved !== 'auth';
   });
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -280,7 +282,7 @@ export default function App() {
         await signOut(auth);
       }
       setIsGuestMode(false);
-      localStorage.removeItem('catatan_keuangan_mode');
+      localStorage.setItem('catatan_keuangan_mode', 'auth');
     } catch (error) {
       console.error('Error signing out:', error);
     }
@@ -548,7 +550,10 @@ export default function App() {
         onToggleTheme={toggleTheme}
         userEmail={user?.email}
         isGuest={!user && isGuestMode}
-        onSignIn={handleLogin}
+        onSignIn={() => {
+          setIsGuestMode(false);
+          localStorage.setItem('catatan_keuangan_mode', 'auth');
+        }}
         onLogout={handleLogout}
       />
 
